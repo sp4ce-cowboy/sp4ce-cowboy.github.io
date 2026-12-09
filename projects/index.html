@@ -14,9 +14,10 @@
   h1 { font-size: 1.5em; font-weight: 500; line-height: 1.5em; padding-top: 2em; margin-bottom: 0.4em; }
   p { font-size: 0.875em; line-height: 1.5; }
   strong { font-weight: 600; }
-  a { color: #444; text-decoration: none; }
-  a:hover { color: #000; }
-  a:focus { outline: 2px solid #444; outline-offset: 2px; }
+  :root { --link: #3f6ea6; --link-hover: #24507f; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--link-hover); }
+  a:focus { outline: 2px solid var(--link); outline-offset: 2px; }
   nav { text-align: right; font-size: 0.875em; }
   nav a { margin-left: 1.25em; }
   nav a[aria-current] { color: #000; font-weight: 600; }
@@ -32,9 +33,9 @@
   .work .dot { background: #000; }
   .card { display: block; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 14px; font-size: 0.875em; line-height: 1.5; color: #000; }
   .card:hover { border-color: #999; color: #000; }
-  .card.selected { border-color: #000; }
+  .card.selected { border-color: var(--link); }
   .when { display: block; font-size: 0.857em; color: #777; }
-  .name { display: block; font-weight: 600; }
+  .name { display: block; font-weight: 600; color: var(--link); }
   .text { display: block; color: #444; }
 
   .pane { min-width: 0; }
@@ -55,7 +56,7 @@
   .body ul { padding-left: 1.2em; }
   .body li { margin: 0.35em 0; }
   .body code { font-size: 0.92em; background: #f4f4f4; padding: 1px 4px; border-radius: 4px; }
-  .body a { color: #444; text-decoration: underline; text-decoration-color: #ccc; }
+  .body a { color: var(--link); text-decoration: underline; text-decoration-color: #c3d3e6; }
   .body .anchor, .body svg.octicon { display: none; }
 
   @media (max-width: 860px) {
