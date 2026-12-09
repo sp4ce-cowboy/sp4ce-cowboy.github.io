@@ -37,7 +37,7 @@
   .name { display: block; font-weight: 600; }
   .text { display: block; color: #444; }
 
-  .pane { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-right: 6px; }
+  .pane { min-width: 0; }
   .readme { display: none; }
   .readme.shown { display: block; }
   .pane:has(.readme.shown) .placeholder { display: none; }
@@ -47,7 +47,7 @@
   .readme .related { margin-top: -0.8em; }
   .body { font-size: 0.875em; line-height: 1.55; color: #222; }
   .body p { font-size: 1em; }
-  .body img { max-width: 100%; height: auto; border-radius: 6px; margin: 0.4em 0; }
+  .body img { max-width: 100%; max-height: 480px; width: auto; height: auto; border-radius: 6px; margin: 0.4em 0; }
   .body table { border-collapse: collapse; margin: 1em 0; width: 100%; }
   .body thead { display: none; }
   .body td { vertical-align: top; padding: 5px 12px 5px 0; border-top: 1px solid #eee; }
@@ -60,8 +60,8 @@
 
   @media (max-width: 860px) {
     .layout { display: flex; flex-direction: column-reverse; gap: 2em; }
-    .pane { position: static; max-height: none; overflow: visible; }
     .placeholder { display: none; }
+    .readme { margin-top: 0 !important; }
   }
 </style>
 </head>
@@ -78,13 +78,13 @@
 <div class="item project"><span class="dot"></span><a class="card" href="#agentic-index" data-slug="agentic-index"><span class="when">nov 2026 – now · personal</span><span class="name">agentic index</span><span class="text">any platform, any device, same agent.</span></a></div>
 <div class="item project"><span class="dot"></span><a class="card" href="#addamnet" data-slug="addamnet"><span class="when">aug 2025 – apr 2026 · research</span><span class="name">addamnet</span><span class="text">autonomous defect detection and 3d mapping inside underground waste pipes.</span></a></div>
 <div class="year">2025</div>
-<div class="item work"><span class="dot"></span><a class="card" href="#maker-space-de" data-slug="maker-space-de"><span class="when">feb – jul 2025 · work</span><span class="name">software engineering intern at unternehmertum makerspace</span><span class="text">built and ran python automation linking the makerspace&#x27;s member system, its door access and its machine permissions.</span></a></div>
+<div class="item work"><span class="dot"></span><a class="card" href="#makerspace" data-slug="makerspace"><span class="when">feb – jul 2025 · work</span><span class="name">software engineering intern at unternehmertum makerspace</span><span class="text">built and ran python automation linking the makerspace&#x27;s member system, its door access and its machine permissions.</span></a></div>
 <div class="item project"><span class="dot"></span><a class="card" href="#course-expiry" data-slug="course-expiry"><span class="when">may – jul 2025 · work</span><span class="name">course expiry</span><span class="text">machine permissions that expire, warn and revoke themselves.</span></a></div>
 <div class="item project"><span class="dot"></span><a class="card" href="#makaber" data-slug="makaber"><span class="when">feb – jul 2025 · work</span><span class="name">makaber</span><span class="text">customers created in the crm open the right doors on their own.</span></a></div>
 <div class="item project"><span class="dot"></span><a class="card" href="#wanderminds" data-slug="wanderminds"><span class="when">apr 2025 · hackathon</span><span class="name">wanderminds</span><span class="text">exploration reimagined, one adventure at a time.</span></a></div>
-<div class="item work"><span class="dot"></span><a class="card" href="#fass-nus-edu-sg-cssh" data-slug="fass-nus-edu-sg-cssh"><span class="when">aug 2024 – feb 2025 · work</span><span class="name">research assistant at the nus centre for computational social science and humanities</span><span class="text">built an interactive 3d wayang kulit shadow puppet in three.js for a cultural-heritage project.</span></a></div>
+<div class="item work"><span class="dot"></span><a class="card" href="#cssh" data-slug="cssh"><span class="when">aug 2024 – feb 2025 · work</span><span class="name">research assistant at the nus centre for computational social science and humanities</span><span class="text">built an interactive 3d wayang kulit shadow puppet in three.js for a cultural-heritage project.</span></a></div>
 <div class="item project"><span class="dot"></span><a class="card" href="#wayang-kulit" data-slug="wayang-kulit"><span class="when">aug 2024 – feb 2025 · work · research</span><span class="name">wayang kulit</span><span class="text">a shadow-puppet show in the browser, with the puppet&#x27;s arm following your hand.</span></a></div>
-<div class="item work"><span class="dot"></span><a class="card" href="#stengg-com" data-slug="stengg-com"><span class="when">aug 2024 – jan 2025 · work</span><span class="name">software engineering intern at st engineering</span><span class="text">built an edge-ai proof of concept: real-time traffic analytics with yolo on a raspberry pi 5 and a hailo-8 accelerator.</span></a></div>
+<div class="item work"><span class="dot"></span><a class="card" href="#st-engineering" data-slug="st-engineering"><span class="when">aug 2024 – jan 2025 · work</span><span class="name">software engineering intern at st engineering</span><span class="text">built an edge-ai proof of concept: real-time traffic analytics with yolo on a raspberry pi 5 and a hailo-8 accelerator.</span></a></div>
 <div class="item project"><span class="dot"></span><a class="card" href="#smart-digital-junction" data-slug="smart-digital-junction"><span class="when">aug 2024 – jan 2025 · work</span><span class="name">smart digital junction</span><span class="text">real-time vehicle detection, tracking and speed estimation on a $300, 5 w edge device.</span></a></div>
 <div class="year">2024</div>
 <div class="item project"><span class="dot"></span><a class="card" href="#natural-query-language" data-slug="natural-query-language"><span class="when">sep – dec 2024 · work</span><span class="name">natural query language</span><span class="text">ask a database a question in plain english, and get the sql and the answer.</span></a></div>
@@ -170,7 +170,7 @@
 </ul>
 <p><strong>Skills covered</strong> Embedded firmware · Visual SLAM · 3D surface reconstruction · Object detection · Edge deployment · Interactive 3D on the web · System integration · Research &amp; technical writing</p>
 </div></article>
-<article id="p-maker-space-de" class="readme"><h2>software engineering intern at unternehmertum makerspace</h2><p class="links"><a href="https://www.maker-space.de/">maker-space.de</a></p><p class="related">projects there · <a href="#makaber" data-slug="makaber">makaber</a> · <a href="#course-expiry" data-slug="course-expiry">course expiry</a></p><div class="body"><p><strong>Software Engineer, UnternehmerTUM MakerSpace, Munich.</strong> Feb – Jul 2025, through NUS Overseas Colleges.</p>
+<article id="p-makerspace" class="readme"><h2>software engineering intern at unternehmertum makerspace</h2><p class="links"><a href="https://www.maker-space.de/">maker-space.de</a></p><p class="related">projects there · <a href="#makaber" data-slug="makaber">makaber</a> · <a href="#course-expiry" data-slug="course-expiry">course expiry</a></p><div class="body"><p><strong>Software Engineer, UnternehmerTUM MakerSpace, Munich.</strong> Feb – Jul 2025, through NUS Overseas Colleges.</p>
 <p>I owned two production systems end to end for a two-site fabrication facility, from requirements with the front-desk teams to deployment, documentation and staff tooling.</p>
 <ul>
 <li>
@@ -281,7 +281,7 @@
 </ul>
 <p><strong>Skills covered</strong> Mobile development · Prompt engineering · Maps &amp; navigation · Location &amp; speech · Product thinking</p>
 </div></article>
-<article id="p-fass-nus-edu-sg-cssh" class="readme"><h2>research assistant at the nus centre for computational social science and humanities</h2><p class="links"><a href="https://fass.nus.edu.sg/cssh/">fass.nus.edu.sg/cssh</a></p><p class="related">projects there · <a href="#wayang-kulit" data-slug="wayang-kulit">wayang kulit</a></p><div class="body"><p><strong>Software Engineer and Student Researcher, NUS Centre for Computational Social Science and Humanities.</strong> Aug 2024 – Feb 2025, part-time.</p>
+<article id="p-cssh" class="readme"><h2>research assistant at the nus centre for computational social science and humanities</h2><p class="links"><a href="https://cssh.nus.edu.sg">cssh.nus.edu.sg</a></p><p class="related">projects there · <a href="#wayang-kulit" data-slug="wayang-kulit">wayang kulit</a></p><div class="body"><p><strong>Software Engineer and Student Researcher, NUS Centre for Computational Social Science and Humanities.</strong> Aug 2024 – Feb 2025, part-time.</p>
 <p>A digital-humanities project on Javanese shadow puppetry (wayang kulit). I built the interactive puppet in the browser: physics-based animation, closed-form inverse kinematics so the puppet's arm follows your hand, and a data-driven format for describing puppets, delivered through 16 reviewed pull requests. A paper on the work is in preparation.</p>
 <p><strong>Stack</strong> Three.js, JavaScript, WebGL, Vite.</p>
 </div></article>
@@ -322,7 +322,7 @@
 </ul>
 <p><strong>Skills covered</strong> 3D graphics on the web · Inverse kinematics · Scene graphs &amp; transforms · Object-oriented JavaScript · Input handling · Data-driven design · Test automation · 3D modelling · Team workflow · Deployment</p>
 </div></article>
-<article id="p-stengg-com" class="readme"><h2>software engineering intern at st engineering</h2><p class="links"><a href="https://www.stengg.com/">stengg.com</a></p><p class="related">projects there · <a href="#smart-digital-junction" data-slug="smart-digital-junction">smart digital junction</a></p><div class="body"><p><strong>AI Software Engineer Intern, ST Engineering, Singapore.</strong> Aug 2024 – Jan 2025.</p>
+<article id="p-st-engineering" class="readme"><h2>software engineering intern at st engineering</h2><p class="links"><a href="https://www.stengg.com/">stengg.com</a></p><p class="related">projects there · <a href="#smart-digital-junction" data-slug="smart-digital-junction">smart digital junction</a></p><div class="body"><p><strong>AI Software Engineer Intern, ST Engineering, Singapore.</strong> Aug 2024 – Jan 2025.</p>
 <p>I tested whether real-time traffic-junction monitoring can run at the edge instead of on a GPU server.</p>
 <ul>
 <li>YOLO on a Raspberry Pi 5 with a Hailo-8 accelerator processed 25 fps video in real time, about 6× faster than the Pi's CPU alone.</li>
@@ -918,17 +918,21 @@
 </div>
 
 <script>
-  const pane = document.getElementById("pane");
-  function show(slug, scroll) {
+  const layout = document.querySelector(".layout");
+  const narrow = () => window.matchMedia("(max-width: 860px)").matches;
+  function show(slug, clicked) {
     const article = document.getElementById("p-" + slug);
     if (!article) return;
     document.querySelectorAll(".readme.shown").forEach(a => a.classList.remove("shown"));
     document.querySelectorAll(".card.selected").forEach(c => c.classList.remove("selected"));
     article.classList.add("shown");
     document.querySelectorAll('.card[data-slug="' + slug + '"]').forEach(c => c.classList.add("selected"));
-    pane.scrollTop = 0;
+    // The reading pane is part of the page, so it scrolls with it. Start the README where the reader is
+    // looking: level with the top of the window (or the top of the page when it opens from a link).
+    const top = layout.getBoundingClientRect().top + window.scrollY;
+    article.style.marginTop = (clicked && !narrow() ? Math.max(0, window.scrollY + 24 - top) : 0) + "px";
     history.replaceState(null, "", "#" + slug);
-    if (scroll && window.matchMedia("(max-width: 860px)").matches) pane.scrollIntoView();
+    if (clicked && narrow()) article.scrollIntoView();
   }
   document.querySelectorAll("[data-slug]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
