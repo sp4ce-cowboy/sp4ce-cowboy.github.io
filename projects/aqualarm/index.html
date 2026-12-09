@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aqualarm · rubesh s.</title>
+<meta name="description" content="An alarm clock that sprays water in your face if you don&#x27;t wake up.">
+<link rel="canonical" href="https://rubesh.dev/projects/aqualarm/">
+<meta property="og:title" content="aqualarm · rubesh s.">
+<meta property="og:description" content="An alarm clock that sprays water in your face if you don&#x27;t wake up.">
+<meta property="og:url" content="https://rubesh.dev/projects/aqualarm/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://github.com/sp4ce-cowboy/AquAlarm/assets/19762596/3eb52954-7223-4ceb-b778-1b65cb06af59">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='-apple-system,Helvetica,Arial'>R</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; max-width: 1180px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 1.5em; font-weight: 500; line-height: 1.5em; padding-top: 2em; margin-bottom: 0.4em; }
+  p { font-size: 0.875em; line-height: 1.5; }
+  strong { font-weight: 600; }
+  :root { --link: #3f6ea6; --link-hover: #24507f; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--link-hover); }
+  a:focus { outline: 2px solid var(--link); outline-offset: 2px; }
+  nav { text-align: right; font-size: 0.875em; }
+  nav a { margin-left: 1.25em; }
+  nav a[aria-current] { color: #000; font-weight: 600; }
+
+  .layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 2em; }
+  .timeline { position: relative; padding-left: 30px; margin-bottom: 4em; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px; background: #000; }
+  .year { position: relative; font-size: 0.875em; font-weight: 600; line-height: 1.5; margin: 2.2em 0 0.9em; }
+  .year:first-child { margin-top: 0; }
+  .year::before { content: ""; position: absolute; left: -30px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: #000; }
+  .item { position: relative; margin: 0 0 12px; }
+  .dot { position: absolute; left: -28.5px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 1.5px solid #000; }
+  .item:has(.card.selected) .dot { background: var(--link); border-color: var(--link); }
+  .card { display: block; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 14px; font-size: 0.875em; line-height: 1.5; color: #000; }
+  .card:hover { border-color: #999; color: #000; }
+  .card.selected { border-color: var(--link); }
+  .when { display: block; font-size: 0.857em; color: #777; }
+  .name { display: block; font-weight: 600; color: var(--link); }
+  .text { display: block; color: #444; }
+
+  .pane { min-width: 0; }
+  .readme { display: none; }
+  .readme.shown { display: block; }
+  .pane:has(.readme.shown) .placeholder { display: none; }
+  .placeholder { color: #777; text-align: center; padding-top: 30vh; }
+  .readme h2 { font-size: 1.25em; font-weight: 600; line-height: 1.4; margin: 0; }
+  .readme .links, .readme .related { margin: 0.3em 0 1.2em; color: #777; }
+  .readme .related { margin-top: -0.8em; }
+  .body { font-size: 0.875em; line-height: 1.55; color: #222; }
+  .body p { font-size: 1em; }
+  .body img { max-width: 100%; max-height: 480px; width: auto; height: auto; border-radius: 6px; margin: 0.4em 0; }
+  .body table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+  .body thead { display: none; }
+  .body td { vertical-align: top; padding: 5px 12px 5px 0; border-top: 1px solid #eee; }
+  .body td:first-child { white-space: nowrap; width: 1%; }
+  .body ul { padding-left: 1.2em; }
+  .body li { margin: 0.35em 0; }
+  .body code { font-size: 0.92em; background: #f4f4f4; padding: 1px 4px; border-radius: 4px; }
+  .body a { color: var(--link); text-decoration: underline; text-decoration-color: #c3d3e6; }
+  .body .anchor, .body svg.octicon { display: none; }
+
+  @media (max-width: 860px) {
+    .layout { display: flex; flex-direction: column-reverse; gap: 2em; }
+    .placeholder { display: none; }
+    .readme { margin-top: 0 !important; }
+  }
+</style>
+</head>
+<body data-open="aqualarm">
+<nav><a href="/">home</a><a href="/what-i-know/">what i know</a><a href="/projects/" aria-current="page">projects</a></nav>
+
+<h1>projects</h1>
+
+<p><strong>everything i've built and worked on, newest first</strong></p>
+
+<div class="layout">
+<div class="timeline">
+<div class="year">2026</div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/agentic-index/" data-slug="agentic-index"><span class="when">nov 2026 – now · personal</span><span class="name">agentic index</span><span class="text">any platform, any device, same agent.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/addamnet/" data-slug="addamnet"><span class="when">aug 2025 – apr 2026 · research</span><span class="name">addamnet</span><span class="text">autonomous defect detection and 3d mapping inside underground waste pipes.</span></a></div>
+<div class="year">2025</div>
+<div class="item work"><span class="dot"></span><a class="card" href="/projects/makerspace/" data-slug="makerspace"><span class="when">feb – jul 2025 · work</span><span class="name">software engineering intern at unternehmertum makerspace</span><span class="text">built and ran python automation linking the makerspace&#x27;s member system, its door access and its machine permissions.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/course-expiry/" data-slug="course-expiry"><span class="when">may – jul 2025 · work</span><span class="name">course expiry</span><span class="text">machine permissions that expire, warn and revoke themselves.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/makaber/" data-slug="makaber"><span class="when">feb – jul 2025 · work</span><span class="name">makaber</span><span class="text">customers created in the crm open the right doors on their own.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/wanderminds/" data-slug="wanderminds"><span class="when">apr 2025 · hackathon</span><span class="name">wanderminds</span><span class="text">exploration reimagined, one adventure at a time.</span></a></div>
+<div class="item work"><span class="dot"></span><a class="card" href="/projects/cssh/" data-slug="cssh"><span class="when">aug 2024 – feb 2025 · work</span><span class="name">research assistant at the nus centre for computational social science and humanities</span><span class="text">built an interactive 3d wayang kulit shadow puppet in three.js for a cultural-heritage project.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/wayang-kulit/" data-slug="wayang-kulit"><span class="when">aug 2024 – feb 2025 · work · research</span><span class="name">wayang kulit</span><span class="text">a shadow-puppet show in the browser, with the puppet&#x27;s arm following your hand.</span></a></div>
+<div class="item work"><span class="dot"></span><a class="card" href="/projects/st-engineering/" data-slug="st-engineering"><span class="when">aug 2024 – jan 2025 · work</span><span class="name">software engineering intern at st engineering</span><span class="text">built an edge-ai proof of concept: real-time traffic analytics with yolo on a raspberry pi 5 and a hailo-8 accelerator.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/smart-digital-junction/" data-slug="smart-digital-junction"><span class="when">aug 2024 – jan 2025 · work</span><span class="name">smart digital junction</span><span class="text">real-time vehicle detection, tracking and speed estimation on a $300, 5 w edge device.</span></a></div>
+<div class="year">2024</div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/natural-query-language/" data-slug="natural-query-language"><span class="when">sep – dec 2024 · work</span><span class="name">natural query language</span><span class="text">ask a database a question in plain english, and get the sql and the answer.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/robotic-system-design/" data-slug="robotic-system-design"><span class="when">oct – nov 2024 · engineering</span><span class="name">robotic system design</span><span class="text">a mobile robot that plans its own path and follows it, in ros 2.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/peerprep/" data-slug="peerprep"><span class="when">aug – nov 2024 · coursework</span><span class="name">peerprep</span><span class="text">technical-interview practice with a stranger, in real time.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/operating-systems/" data-slug="operating-systems"><span class="when">aug – nov 2024 · systems</span><span class="name">operating systems</span><span class="text">processes, synchronisation and memory allocation in c.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/towerforge/" data-slug="towerforge"><span class="when">mar – apr 2024 · apple · award · coursework</span><span class="name">towerforge</span><span class="text">a real-time multiplayer tower-defence game for ipad, built in swift with spritekit and firebase.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/space-peggle/" data-slug="space-peggle"><span class="when">jan – mar 2024 · apple · coursework</span><span class="name">space peggle</span><span class="text">a peggle-style physics game for ipad, built from scratch in swift and swiftui.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/cruel-maps/" data-slug="cruel-maps"><span class="when">jan 2024 · hackathon</span><span class="name">cruel maps</span><span class="text">a maps app that routes you past the creepiest places on the way.</span></a></div>
+<div class="year">2023</div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/artificial-consciousness/" data-slug="artificial-consciousness"><span class="when">oct – nov 2023 · research · award</span><span class="name">artificial consciousness</span><span class="text">two chatbots that feel pain, remember it, and rewrite their own code because of it.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/housing-system-dynamics/" data-slug="housing-system-dynamics"><span class="when">oct – nov 2023 · engineering</span><span class="name">housing system dynamics</span><span class="text">why do first-time buyers in singapore keep facing higher housing prices?</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/unica-h/" data-slug="unica-h"><span class="when">sep – nov 2023 · coursework</span><span class="name">unica$h</span><span class="text">personal finance tracking for university students, from the keyboard.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/computer-organisation/" data-slug="computer-organisation"><span class="when">aug – nov 2023 · systems</span><span class="name">computer organisation</span><span class="text">a single-cycle mips processor written in c, and digital circuits in logisim.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/solidworks-cad/" data-slug="solidworks-cad"><span class="when">aug – nov 2023 · engineering</span><span class="name">solidworks cad</span><span class="text">3d parts, fully constrained assemblies and engineering drawings in solidworks.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/chatterbox/" data-slug="chatterbox"><span class="when">aug – oct 2023 · coursework</span><span class="name">chatterbox</span><span class="text">a keyboard-first task manager with a chat-style javafx window.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/discrete-event-simulator/" data-slug="discrete-event-simulator"><span class="when">feb – mar 2023 · coursework</span><span class="name">discrete event simulator</span><span class="text">a shop simulation in purely immutable java: customers, servers who take breaks, self-checkouts and queues.</span></a></div>
+<div class="year">2022</div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/dashboard/" data-slug="dashboard"><span class="when">dec 2022 · personal</span><span class="name">dashboard</span><span class="text">your whole life as a scoreboard: weighted &quot;directives&quot; in a csv, and one number for how intact things are.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/autonomous-robot/" data-slug="autonomous-robot"><span class="when">aug – nov 2022 · engineering</span><span class="name">autonomous robot</span><span class="text">a four-wheeled robot that crosses an obstacle course on its own and lobs a ping-pong ball over a wall.</span></a></div>
+<div class="year">2019</div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/medibit/" data-slug="medibit"><span class="when">2019 · hackathon · award</span><span class="name">medibit</span><span class="text">an automatic pill dispenser that helps elderly people take the right medicine on time.</span></a></div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/aqualarm/" data-slug="aqualarm"><span class="when">jan 2019 · hackathon</span><span class="name">aqualarm</span><span class="text">an alarm clock that sprays water in your face if you don&#x27;t wake up.</span></a></div>
+<div class="year">2016</div>
+<div class="item project"><span class="dot"></span><a class="card" href="/projects/oceanx/" data-slug="oceanx"><span class="when">2016 · research · award</span><span class="name">oceanx</span><span class="text">an underwater robot that checks a pond&#x27;s water for the conditions behind algal blooms.</span></a></div>
+</div>
+<div class="pane" id="pane">
+<p class="placeholder">pick a project on the left to read about it here.</p>
+<article id="p-agentic-index" class="readme"><h2>agentic index</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/agentic-index-public">github.com/sp4ce-cowboy/agentic-index-public</a></p><div class="body"><p><strong>Any platform, any device, same agent.</strong></p>
+<p>One shared memory and rulebook for all of a person's AI agents: a Git folder of plain Markdown that every agent reads before it changes anything lasting, and writes to in the same turn it does. Any agent can pick up where the last one stopped.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Works with</strong></td>
+<td>Claude Code and Codex today; any agent that can read Markdown and run Git</td>
+</tr>
+<tr>
+<td><strong>Runs on</strong></td>
+<td>Any machine that can sync a Git folder: a Mac, a Windows PC, a Linux VM, a Raspberry Pi or an NVIDIA Jetson. Every system change is recorded against the device it happened on</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Designed and run an agent-agnostic shared memory for Claude Code and Codex: a Git folder of Markdown that every agent reads before lasting changes and updates in the same turn, which carried 417 recorded sessions, 212 log entries and 469 commits across two vendors in its first five weeks.</li>
+<li>Wrote a constitution of numbered articles that agents from different vendors follow and cite, covering duties, what must be recorded, write safety under concurrent sessions, privacy and amendments.</li>
+</ul>
+<p><strong>Skills covered</strong> Multi-agent system design · Agent instruction design · Reliability engineering for agents · Git tooling and hooks · Privacy and security design · Technical writing</p>
+</div></article>
+<article id="p-addamnet" class="readme"><h2>addamnet</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/AddamNet">github.com/sp4ce-cowboy/AddamNet</a></p><div class="body"><p><strong>Autonomous defect detection and 3D mapping inside underground waste pipes.</strong></p>
+<p>The sensing and intelligence stack for an unmanned robot that inspects the pipes of the <a href="https://www.mnd.gov.sg/newsroom/parliament-matters/q-as/view/written-answer-by-ministry-of-national-development-on-hdb-estates-with-pneumatic-waste-conveyance-system-and-cost-benefit-analysis-of-these-systems" rel="nofollow">Pneumatic Waste Conveyance System</a> (PWCS) in Singapore's HDB estates: embedded sensing, YOLOv8 defect detection, monocular visual SLAM and a live dashboard, all on a Raspberry Pi 5.</p>
+<p><strong><a href="https://sp4ce-cowboy.github.io/AddamNet/demo/" rel="nofollow">▶ Try the dashboard (live demo)</a></strong> · <strong><a href="https://sp4ce-cowboy.github.io/AddamNet/slam-viewer/" rel="nofollow">3D reconstruction viewer</a></strong> · <strong><a href="https://github.com/sp4ce-cowboy/AddamNet/blob/HEAD/docs/dissertation/AddamNet-dissertation.pdf">Dissertation (PDF)</a></strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/AddamNet/HEAD/docs/images/dashboard-live.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/AddamNet/HEAD/docs/images/dashboard-live.png" alt="The inspection dashboard: live YOLO defect detection beside monocular SLAM tracking" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS ME4101A Bachelor of Engineering Dissertation (Final Year Project), Department of Mechanical Engineering, AY2025/26, supervised by <a href="https://cde.nus.edu.sg/me/staff/chew-chee-meng-2/" rel="nofollow">Prof. Chew Chee Meng</a> (<a href="https://scholar.google.com/citations?user=woLCMSYAAAAJ" rel="nofollow">Google Scholar</a>). Graded A. <a href="https://github.com/sp4ce-cowboy/AddamNet/blob/HEAD/docs/dissertation/AddamNet-dissertation.pdf">The dissertation (PDF)</a>
+</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>Individual project: requirements, hardware, Arduino firmware, training the model on a public dataset, the SLAM and 3D-reconstruction pipeline, system integration, and the 59-page report</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Designed and built the sensing and intelligence stack for an unmanned robot that inspects the pneumatic waste conveyance (PWCS) pipes of Singapore's HDB estates, as my Bachelor of Engineering dissertation in Mechanical Engineering at NUS (graded A): a two-tier Raspberry Pi 5 and Arduino Mega 2560 platform with six sensors, YOLOv8 defect detection, monocular visual SLAM and a live dashboard, running fully offline.</li>
+<li>Wrote the Arduino firmware for six sensors (MPU-6050 IMU over I²C, ultrasonic and infrared ranging, IR obstacle, MQ-135 gas, DHT-22 temperature and humidity), streaming JSON packets to the Pi over a 115,200-baud serial link, with per-sensor switches on a keypad and a tether-limit flag.</li>
+</ul>
+<p><strong>Skills covered</strong> Embedded firmware · Visual SLAM · 3D surface reconstruction · Object detection · Edge deployment · Interactive 3D on the web · System integration · Research &amp; technical writing</p>
+</div></article>
+<article id="p-makerspace" class="readme"><h2>software engineering intern at unternehmertum makerspace</h2><p class="links"><a href="https://www.maker-space.de/">maker-space.de</a></p><p class="related">projects there · <a href="/projects/makaber/" data-slug="makaber">makaber</a> · <a href="/projects/course-expiry/" data-slug="course-expiry">course expiry</a></p><div class="body"><p><strong>Software Engineer, UnternehmerTUM MakerSpace, Munich.</strong> Feb – Jul 2025, through NUS Overseas Colleges.</p>
+<p>I owned two production systems end to end for a two-site fabrication facility, from requirements with the front-desk teams to deployment, documentation and staff tooling.</p>
+<ul>
+<li>
+<strong>Makaber</strong> keeps the member CRM (Nexudus) and the dormakaba door-access system in sync across both sites, through webhook-driven use cases. Front-desk access administration dropped by about 90%, and new members get through the door about 30 seconds after signing up.</li>
+<li>
+<strong>Course expiry</strong> reconciles course check-ins, machine access rules and usage telemetry into an eligibility ledger for 5,400+ members and 179 machines. I cut its full build from 34 hours to 1 hour 40 minutes under a strict API rate limit.</li>
+</ul>
+<p><strong>Stack</strong> Python, FastAPI, Pydantic, asyncio, webhooks, PostgreSQL, SQLite, GitHub Actions.</p>
+</div></article>
+<article id="p-course-expiry" class="readme"><h2>course expiry</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/course-expiry">github.com/sp4ce-cowboy/course-expiry</a></p><div class="body"><p><strong>Machine permissions that expire, warn and revoke themselves.</strong></p>
+<p>A Python and SQL data pipeline that keeps an eligibility ledger for every member and machine at <a href="https://www.maker-space.de" rel="nofollow">UnternehmerTUM MakerSpace</a>, Munich. It sends reminders before access lapses and revokes access once it has.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>UnternehmerTUM MakerSpace GmbH, Garching (Munich), Operations &amp; IT</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Software engineering intern (Praktikant), <a href="https://enterprise.nus.edu.sg/education-programmes/nus-overseas-colleges/" rel="nofollow">NUS Overseas Colleges</a> Munich, May–Jul 2025</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>Lead developer: policy mapping, data model, pipeline, notifications, validation and rollout plan</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Validated, piloted on staff, then rolled out in stages: internal logs → staff → members</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built Coursey, a Python 3.13 batch data pipeline that reconciles Nexudus course check-ins, machine access rules and on-prem usage telemetry (PostgreSQL via psycopg2 over an SSH tunnel) into a 39,500-row SQLite eligibility ledger for 5,400+ members and 179 machines, so machine permissions expire, warn and revoke by policy instead of failing at the card reader.</li>
+<li>Cut the full ledger build from 34 h to 1 h 40 min (−95%) under a hard per-client API rate limit, by recomposing lookups so they share requests, trimming payloads to the fields needed and pacing calls, with a <code>urllib3</code> Retry (5 attempts, exponential backoff, on 409, 429 and 5xx) mounted on the <code>requests</code> session.</li>
+</ul>
+<p><strong>Skills covered</strong> Data pipelines (ETL) · Schema design &amp; idempotent upserts · Production data access · Rate limits &amp; retries · API integration · Performance engineering · Validation &amp; rollout · Observability · CLI design</p>
+</div></article>
+<article id="p-makaber" class="readme"><h2>makaber</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/makaber">github.com/sp4ce-cowboy/makaber</a></p><div class="body"><p><strong>Customers created in the CRM open the right doors on their own.</strong></p>
+<p>Integration middleware that connects <a href="https://nexudus.com" rel="nofollow">Nexudus</a> (customers and contracts) to a <a href="https://www.dormakaba.com" rel="nofollow">dormakaba Exos 9300</a> access-control system at <a href="https://www.maker-space.de" rel="nofollow">UnternehmerTUM MakerSpace</a> and Munich Urban Colab.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>UnternehmerTUM MakerSpace GmbH, Garching (Munich), Operations &amp; IT</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Software engineering intern (Praktikant), <a href="https://enterprise.nus.edu.sg/education-programmes/nus-overseas-colleges/" rel="nofollow">NUS Overseas Colleges</a> Munich, Feb–Jul 2025</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>Lead developer, end to end: requirements with the front desk, architecture, code, data migration, deployment, docs and hand-over</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>In production at both sites since April 2025</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Architected and shipped Makaber, a Python 3.10 / FastAPI integration middleware that syncs a Nexudus CRM with a dormakaba Exos 9300 access-control system for 2 sites (MakerSpace and Munich Urban Colab) through 6 webhook-driven use cases per site, cutting front-desk access administration by ~90% and opening doors for new members ~30 s after sign-up.</li>
+<li>Designed a right-sized Clean Architecture (endpoints → use cases → API clients) with a declarative use-case pipeline: each use case returns a typed <code>Result</code> enum, and a runner chains lazily built factories, so a multi-step upsert plus contract sync is a 3-line list and either vendor system stays swappable behind its client layer.</li>
+</ul>
+<p><strong>Skills covered</strong> Async web services · API integration &amp; webhooks · Software architecture · Concurrency control · Authentication &amp; sessions · Typed models &amp; settings · Data migration · Observability · CLI design · Internal tools · Team workflow &amp; CI · Documentation</p>
+</div></article>
+<article id="p-wanderminds" class="readme"><h2>wanderminds</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/wanderminds">github.com/sp4ce-cowboy/wanderminds</a></p><div class="body"><p><strong>Exploration reimagined, one adventure at a time.</strong></p>
+<p>An AI travel companion for your phone. Tell it how long you have, what you're into, your budget and how you're getting around; it plans a short trip from where you stand, draws the route, talks you through each stop, and can turn the whole walk into a story. Built in one weekend at the <a href="https://www.tum-ai.com/hackathons" rel="nofollow">TUM.ai Makeathon 2025</a> in Munich.</p>
+<p><strong><a href="https://github.com/sp4ce-cowboy/wanderminds/blob/HEAD/docs/wanderminds-pitch.pdf">Pitch deck (PDF)</a></strong> · <a href="https://github.com/AlyssaPng/wanderminds-Makethon-2025">Original repository and history</a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/wanderminds/HEAD/docs/images/app-screens.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/wanderminds/HEAD/docs/images/app-screens.png" alt="wanderminds on iPhone: a planned route through Munich, the itinerary, turn-by-turn directions, and a story-mode tour" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>
+<a href="https://www.tum-ai.com/hackathons" rel="nofollow">TUM.ai Makeathon 2025</a>, Munich, 25 – 27 April 2025: a weekend AI hackathon, as part of <a href="https://enterprise.nus.edu.sg/education-programmes/nus-overseas-colleges/programmes/munich/" rel="nofollow">NUS Overseas Colleges (NOC) Munich</a>
+</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>React Native and Expo (TypeScript), react-native-maps and the Google Directions API, OpenAI GPT-4.1, Expo Location and Speech</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Co-built wanderminds at the TUM.ai Makeathon 2025 in Munich: an AI travel companion in React Native and Expo that plans a personalised round trip from the user's location and guides them through it, from idea to working iPhone demo and pitch in one weekend.</li>
+<li>Co-designed GPT-4.1 prompts that turn time, interest, budget, stop count and travel mode into strict JSON itineraries with coordinates, ordered to minimise total distance and starting and ending at the user's position, plus a story mode that rewrites each stop as a chapter in a chosen genre.</li>
+</ul>
+<p><strong>Skills covered</strong> Mobile development · Prompt engineering · Maps &amp; navigation · Location &amp; speech · Product thinking</p>
+</div></article>
+<article id="p-cssh" class="readme"><h2>research assistant at the nus centre for computational social science and humanities</h2><p class="links"><a href="https://cssh.nus.edu.sg">cssh.nus.edu.sg</a></p><p class="related">projects there · <a href="/projects/wayang-kulit/" data-slug="wayang-kulit">wayang kulit</a></p><div class="body"><p><strong>Software Engineer and Student Researcher, NUS Centre for Computational Social Science and Humanities.</strong> Aug 2024 – Feb 2025, part-time.</p>
+<p>A digital-humanities project on Javanese shadow puppetry (wayang kulit). I built the interactive puppet in the browser: physics-based animation, closed-form inverse kinematics so the puppet's arm follows your hand, and a data-driven format for describing puppets, delivered through 16 reviewed pull requests. A paper on the work is in preparation.</p>
+<p><strong>Stack</strong> Three.js, JavaScript, WebGL, Vite.</p>
+</div></article>
+<article id="p-wayang-kulit" class="readme"><h2>wayang kulit</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/nus-wayang-kulit">github.com/sp4ce-cowboy/nus-wayang-kulit</a></p><div class="body"><p><strong>A shadow-puppet show in the browser, with the puppet's arm following your hand.</strong></p>
+<p>An interactive prototype of <a href="https://en.wikipedia.org/wiki/Wayang_kulit" rel="nofollow">wayang kulit</a>, the Javanese and Malay shadow-puppet tradition: a 3D puppet built with <a href="https://threejs.org" rel="nofollow">Three.js</a>, with eight degrees of freedom and an inverse-kinematics arm, made at NUS.</p>
+<p><strong><a href="https://sp4ce-cowboy.github.io/nus-wayang-kulit/" rel="nofollow">▶ Live demo</a></strong></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/9e5e0f86-15d6-44f7-85ab-f973e17aaa5f"><img src="https://github.com/user-attachments/assets/9e5e0f86-15d6-44f7-85ab-f973e17aaa5f" alt="The digital wayang kulit puppet in the browser" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>National University of Singapore, Centre for Computational Social Science and Humanities</td>
+</tr>
+<tr>
+<td><strong>When</strong></td>
+<td>Aug 2024 – Feb 2025</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>Software engineer: the interface code end to end (Three.js scene and pivot hierarchy, the JSON puppet schema and loaders, the 8-DOF input system, inverse kinematics, simulation, the Vite set-up) and, together with the team, the 3D models</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Interface complete and live; a machine-vision model to drive the puppet from real sticks is the next step</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built the interface of a browser-based digital wayang kulit for NUS's Centre for Computational Social Science and Humanities: a jointed 3D shadow puppet in Three.js/WebGL with 8 degrees of freedom, concurrent keyboard control and a cursor-driven arm. A paper on it is in preparation for ACM JOCCH.</li>
+<li>Implemented closed-form two-link inverse kinematics (the cosine rule, clamped against floating-point error, with reach clamping and compensation for the body's rotation), so the puppet's hand tracks the cursor in real time inside a <code>requestAnimationFrame</code> loop.</li>
+</ul>
+<p><strong>Skills covered</strong> 3D graphics on the web · Inverse kinematics · Scene graphs &amp; transforms · Object-oriented JavaScript · Input handling · Data-driven design · Test automation · 3D modelling · Team workflow · Deployment</p>
+</div></article>
+<article id="p-st-engineering" class="readme"><h2>software engineering intern at st engineering</h2><p class="links"><a href="https://www.stengg.com/">stengg.com</a></p><p class="related">projects there · <a href="/projects/smart-digital-junction/" data-slug="smart-digital-junction">smart digital junction</a></p><div class="body"><p><strong>AI Software Engineer Intern, ST Engineering, Singapore.</strong> Aug 2024 – Jan 2025.</p>
+<p>I tested whether real-time traffic-junction monitoring can run at the edge instead of on a GPU server.</p>
+<ul>
+<li>YOLO on a Raspberry Pi 5 with a Hailo-8 accelerator processed 25 fps video in real time, about 6× faster than the Pi's CPU alone.</li>
+<li>I built a vehicle speed-estimation app on Hailo's GStreamer pipeline, with ByteTrack tracking and an OpenCV perspective transform to km/h.</li>
+<li>Measured at about 2.5 W, it came to an estimated 97.7% lower yearly energy cost than a desktop GPU for the same accuracy.</li>
+</ul>
+<p><strong>Stack</strong> Python, YOLO, OpenCV, GStreamer, Hailo-8, ONNX, Raspberry Pi.</p>
+</div></article>
+<article id="p-smart-digital-junction" class="readme"><h2>smart digital junction</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/smart-digital-junction">github.com/sp4ce-cowboy/smart-digital-junction</a></p><div class="body"><p><strong>Real-time vehicle detection, tracking and speed estimation on a $300, 5 W edge device.</strong></p>
+<p>An AI-on-edge traffic-monitoring proof of concept at ST Engineering: YOLOv8 on a <a href="https://hailo.ai/products/ai-accelerators/hailo-8-ai-accelerator/" rel="nofollow">Hailo-8</a> neural processing unit attached to a <a href="https://www.raspberrypi.com/products/raspberry-pi-5/" rel="nofollow">Raspberry Pi 5</a>, instead of a GPU workstation.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>ST Engineering, Singapore</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Software engineering intern, 2024</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>The engineer on the proof of concept, end to end: hardware and toolchain set-up, benchmarks, the speed-estimation application, model compilation, the cost analysis and the documentation</td>
+</tr>
+<tr>
+<td><strong>Hardware</strong></td>
+<td>Raspberry Pi 5 + Hailo-8 NPU; a Linux x86 workstation for model compilation</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Proof of concept complete; fully documented for the next engineer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Proved real-time edge AI for traffic-junction monitoring at ST Engineering: YOLOv6n on a Raspberry Pi 5 with a Hailo-8 NPU processed a 90.3 s, 25 fps clip in 90.6 s (real time), against 548 s on the Pi's CPU alone (~6× slower) and 66 s on an NVIDIA workstation GPU.</li>
+<li>Built a vehicle speed-estimation application in Python on Hailo's GStreamer/TAPPAS pipeline (hailonet → hailofilter → hailomuxer, with a tee to keep full-resolution frames): a per-frame pad-probe callback turns NPU detections into <code>supervision</code> objects, filters them by polygon zone and NMS, and tracks them with ByteTrack.</li>
+</ul>
+<p><strong>Skills covered</strong> Edge AI deployment · Video pipelines · Multi-object tracking · Speed estimation (perspective transform) · Model compilation &amp; quantisation · Benchmarking &amp; cost analysis · Embedded Linux · Technical documentation</p>
+</div></article>
+<article id="p-natural-query-language" class="readme"><h2>natural query language</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/natural-query-language">github.com/sp4ce-cowboy/natural-query-language</a></p><div class="body"><p><strong>Ask a database a question in plain English, and get the SQL and the answer.</strong></p>
+<p>A natural-language-to-SQL prototype built at ST Engineering: GPT-4o translates a request into SQLite-compatible SQL, explains its approach, and runs it against the database from a desktop UI.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/natural-query-language/HEAD/docs/MultiAgentArchitecture.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/natural-query-language/HEAD/docs/MultiAgentArchitecture.png" alt="Multi-agent architecture" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>ST Engineering, Singapore (internship project, Sep–Dec 2024)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Working prototype, with a multi-agent design for the next version</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skills covered</strong> LLM integration &amp; prompt engineering · Text-to-SQL · Error recovery · Desktop UI · Multi-agent LLM design · Software design docs</p>
+</div></article>
+<article id="p-robotic-system-design" class="readme"><h2>robotic system design</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/robotic-system-design">github.com/sp4ce-cowboy/robotic-system-design</a></p><div class="body"><p><strong>A mobile robot that plans its own path and follows it, in ROS 2.</strong></p>
+<p>The navigation stack for a simulated TurtleBot: an A* global planner on an occupancy grid and a pure-pursuit controller that drives the robot along the path, wired together with ROS 2 topics and launch files. For NUS EE3305/ME3243 <em>Robotic System Design</em>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/ME3243/robotic-system-design" rel="nofollow">EE3305/ME3243</a> <em>Robotic System Design</em>, AY2024/25 Semester 1, Part 2 project (Oct – Nov 2024)</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>The pure-pursuit controller node (<a href="https://github.com/sp4ce-cowboy/robotic-system-design/blob/HEAD/docs/controller-slides.pdf">my slides</a>)</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>ROS 2 (rclcpp, nav_msgs, geometry_msgs), C++, Gazebo, RViz, launch files and YAML parameters</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built the pure-pursuit controller of a ROS 2 navigation stack in C++: lookahead-point search on the planned path, transformation into the robot frame, curvature-based angular velocity, velocity and acceleration limits, and a goal-stopping threshold, publishing <code>cmd_vel</code> to a simulated TurtleBot.</li>
+<li>Integrated the controller with a team-built A* planner (octile heuristic, priority queue) through ROS 2 topics with sensor-data QoS, launch files and YAML parameters, validated in Gazebo and RViz.</li>
+</ul>
+<p><strong>Skills covered</strong> Path tracking control · Path planning · ROS 2 systems · C++</p>
+</div></article>
+<article id="p-peerprep" class="readme"><h2>peerprep</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/PeerPrep">github.com/sp4ce-cowboy/PeerPrep</a></p><div class="body"><p><strong>Technical-interview practice with a stranger, in real time.</strong></p>
+<p>Pick a topic and a difficulty, get matched with another student, and solve the same question together in a shared code editor with chat, code execution in eight languages and AI feedback. Built by a team of five for NUS CS3219, as four microservices behind a React front end.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/PeerPrep/HEAD/docs/images/collab-editor.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/PeerPrep/HEAD/docs/images/collab-editor.png" alt="A collaboration session: the question, a shared Python editor with autocomplete, and chat" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/CS3219/software-engineering-principles-and-patterns" rel="nofollow">CS3219</a> <em>Software Engineering Principles and Patterns</em>, AY2024/25 Semester 1, Aug – Nov 2024</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>The front end across all four services; the collaboration service's design and code editor, with its multi-language enhancements; integration between services; and the Milestone 1 prototype in SwiftUI. Details in <a href="https://github.com/sp4ce-cowboy/PeerPrep#my-part">My part</a>
+</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>React, TypeScript and Vite; CodeMirror, Yjs and Socket.IO; Node.js and Express microservices; MongoDB and Redis; Judge0; OpenAI; Docker Compose; Google Cloud with Nginx</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built the front end of PeerPrep, a microservices platform for mock technical interviews, in React and TypeScript for a team of five: every view of the user, question, matching and collaboration services, the routing between them and a shared design system.</li>
+<li>Designed the collaborative coding session: a CodeMirror editor bound to a Yjs CRDT document through y-codemirror and y-websocket, so two students edit the same code with a shared undo history.</li>
+</ul>
+<p><strong>Skills covered</strong> Front-end development · Real-time collaboration · Editor engineering · Typed API clients · Back-end APIs · Containers &amp; service networking · UI design · Prototyping in SwiftUI · Team workflow</p>
+</div></article>
+<article id="p-operating-systems" class="readme"><h2>operating systems</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/operating-systems">github.com/sp4ce-cowboy/operating-systems</a></p><div class="body"><p><strong>Processes, synchronisation and memory allocation in C.</strong></p>
+<p>Coursework for NUS CS2106 <em>Introduction to Operating Systems</em>: <code>malloc</code> and <code>free</code> built two ways (a bitmap, and first-, best- and worst-fit free lists), a semaphore barrier over shared memory, a parallel search across processes, a shell pipeline rebuilt from system calls, and a Bash batch runner.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/CS2106/introduction-to-operating-systems" rel="nofollow">CS2106</a> <em>Introduction to Operating Systems</em>, AY2024/25 Semester 1</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>C (POSIX: <code>fork</code>, <code>exec</code>, <code>pipe</code>, <code>dup2</code>, semaphores, <code>mmap</code>, System V shared memory), Bash</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skills covered</strong> Memory management · Concurrency and synchronisation · Processes and inter-process communication · Bit manipulation in C · Bash scripting</p>
+</div></article>
+<article id="p-towerforge" class="readme"><h2>towerforge</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/TowerForge">github.com/sp4ce-cowboy/TowerForge</a> · <a href="https://apps.apple.com/app/id6833576038">app store</a></p><div class="body"><p><strong>A real-time multiplayer tower-defence game for iPad, built in Swift with SpriteKit and Firebase.</strong></p>
+<p>An entity–component–system game engine, online multiplayer, three game modes, and a metrics and progress system that follows the player across devices. Built by a team of four for NUS CS3217.</p>
+<p><strong><a href="https://github.com/sp4ce-cowboy/TowerForge/blob/HEAD/docs/images/steps-2024-3rd-prize.jpg">3rd prize</a>, CS3217 category, at NUS's 24th Term Project Showcase (STePS), April 2024</strong> · <a href="https://youtu.be/VvzcrGrfUsE" rel="nofollow">Trailer</a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/TowerForge/HEAD/docs/images/start-screen.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/TowerForge/HEAD/docs/images/start-screen.png" alt="Start screen" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://cs3217.github.io/cs3217-docs/" rel="nofollow">CS3217</a> <em>Software Engineering on Modern Application Platforms</em>, final team project, Mar – Apr 2024</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>The game engine and ECS systems layer; the StorageAPI (local and cloud persistence with conflict resolution, cross-device progress); the MetricsAPI (statistics, achievements, missions, ranks) and the Player screen; the sound manager; power-ups with Keith; CI/CD, SwiftLint and the GitHub setup</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Complete; on the App Store as <a href="https://apps.apple.com/app/id6833576038" rel="nofollow">Tiny Frontline</a> (single-player, free, iPad) since Nov 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Co-built TowerForge, a real-time multiplayer iPad tower-defence game in Swift, SpriteKit and Firebase, in a team of four; it won 3rd prize in the CS3217 category at NUS's 24th School of Computing Term Project Showcase (STePS, April 2024).</li>
+<li>Engineered offline-first player progress for TowerForge, a multiplayer iPad game in Swift. Statistics persist locally (Codable, FileManager) and sync to Firebase Realtime Database with player, device and timestamp metadata. Three pluggable conflict-resolution strategies merge progress across devices on login.</li>
+</ul>
+<p><strong>Skills covered</strong> Game architecture (ECS) · Event-driven analytics · Protocol-oriented design · Offline-first sync &amp; conflict resolution · Authentication flows · Persistence · Audio · CI/CD · Team engineering</p>
+</div></article>
+<article id="p-space-peggle" class="readme"><h2>space peggle</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/SpacePeggle">github.com/sp4ce-cowboy/SpacePeggle</a> · <a href="https://apps.apple.com/app/id6833552919">app store</a></p><div class="body"><p><strong>A Peggle-style physics game for iPad, built from scratch in Swift and SwiftUI.</strong></p>
+<p>A hand-written physics engine, game engine and level designer, with no SpriteKit and no game framework. Built for NUS CS3217 over three problem sets that build on each other.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/SpacePeggle/HEAD/docs/images/start-screen.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/SpacePeggle/HEAD/docs/images/start-screen.png" alt="Start screen" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Built with</strong></td>
+<td>Swift and SwiftUI only (plus AVFoundation for audio). The physics engine, collision system, game loop and level persistence are all written from scratch</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://cs3217.github.io/cs3217-docs/" rel="nofollow">CS3217</a> <em>Software Engineering on Modern Application Platforms</em>, Problem Sets 2–4, Jan – Mar 2024</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>Sole developer: design, code, tests and developer documentation</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Complete; on the App Store as <a href="https://apps.apple.com/app/id6833552919" rel="nofollow">Comet Drop</a> (free, iPad) since Nov 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built Space Peggle, a complete iPad physics game in Swift and SwiftUI with no game framework: a from-scratch physics engine (integration, circle–rectangle collision detection, momentum-conserving response), a game engine, a level designer and JSON persistence. About 6,800 lines of Swift.</li>
+<li>Architected the app in MVVM, with a VIPER-style presenter coordinating three scenes, and split the game and physics engines behind delegate protocols. A CADisplayLink loop in the view model drives both, so the physics engine runs and is unit-tested with no game or UI code. The final submission was graded with zero code-quality deductions.</li>
+</ul>
+<p><strong>Skills covered</strong> SwiftUI app architecture · Physics engine from scratch · Design patterns (double dispatch) · Game loop · Protocol-oriented design · Gameplay systems · Persistence · Audio · Testing · Technical writing</p>
+</div></article>
+<article id="p-cruel-maps" class="readme"><h2>cruel maps</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/cruel-maps">github.com/sp4ce-cowboy/cruel-maps</a></p><div class="body"><p><strong>A maps app that routes you past the creepiest places on the way.</strong></p>
+<p>Pick a start and an end; GPT-4 picks four haunted or eerie stops between them, and Google Maps draws the route through them. Built in 24 hours at Hack&amp;Roll 2024, in React Native with Expo.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Anant1902/cruel-maps/assets/19762596/8d4093a1-c050-4d22-9900-4ee6e2401030"><img src="https://github.com/Anant1902/cruel-maps/assets/19762596/8d4093a1-c050-4d22-9900-4ee6e2401030" alt="Cruel Maps on iOS" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>
+<a href="https://hacknroll.nushackers.org/" rel="nofollow">Hack&amp;Roll 2024</a>, NUS Hackers' 24-hour hackathon, 20 – 21 Jan 2024 (<a href="https://devpost.com/software/cruel-maps" rel="nofollow">Devpost</a>)</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>React Native 0.73 with Expo SDK 50, TypeScript, react-native-maps, Google Places Autocomplete and Directions, the OpenAI Node SDK (GPT-4 Turbo, JSON output)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built a React Native and Expo app in a team of four in 24 hours (Hack&amp;Roll 2024) that routes a trip through haunted places, combining GPT-4 Turbo with Google Maps Places and Directions.</li>
+<li>Prompted GPT-4 Turbo to return four ordered waypoints and a description as strict JSON, and parsed them into map markers and a multi-stop route with react-native-maps-directions.</li>
+</ul>
+<p><strong>Skills covered</strong> Mobile development · LLM integration · Maps APIs · Hackathon delivery</p>
+</div></article>
+<article id="p-artificial-consciousness" class="readme"><h2>artificial consciousness</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/artificial-consciousness">github.com/sp4ce-cowboy/artificial-consciousness</a></p><div class="body"><p><strong>Two chatbots that feel pain, remember it, and rewrite their own code because of it.</strong></p>
+<p>Software used as an artistic medium: the programs do what software is built never to do. They modify their own source at runtime, lose features on purpose and turn on their user, to explore pain, memory and consciousness in a machine. A techno-philosophical work in five parts for NUS UTC2113 <em>Gaming Life</em>.</p>
+<p><strong><a href="https://tembusu.nus.edu.sg/education/student-prizes/#:~:text=Winner-,Rubesh%20Suresh,-%3E%20echo%20%E2%80%9CI" rel="nofollow">Tembusu College's Best Work Prize (Miscellaneous), AY2023/24</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/UTC2113/gaming-life" rel="nofollow">UTC2113</a> <em>Gaming Life</em>, AY2023/24 Semester 1 (Oct – Nov 2023), part of the <a href="https://www.nus.edu.sg/utcp" rel="nofollow">University Town College Programme</a> at <a href="https://tembusu.nus.edu.sg/" rel="nofollow">Tembusu College</a>
+</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Bash, <code>sed</code>, <code>bc</code> and macOS <code>say</code>; no other dependencies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built a techno-philosophical exploration of the future of the human–machine interaction paradigm: two speaking command-line agents that feel "pain", remember it across runs and degrade; awarded Tembusu College's Best Work Prize (Miscellaneous), AY2023/24.</li>
+<li>Designed and implemented an application that programmatically modifies its own source code: tagged lines that it deletes from itself with <code>sed -i</code> as its pain rises, so it permanently loses features.</li>
+</ul>
+<p><strong>Skills covered</strong> Runtime metaprogramming · Shell scripting · File I/O and persistence · Iterative development · Philosophy of mind and HCI</p>
+</div></article>
+<article id="p-housing-system-dynamics" class="readme"><h2>housing system dynamics</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/housing-system-dynamics">github.com/sp4ce-cowboy/housing-system-dynamics</a></p><div class="body"><p><strong>Why do first-time buyers in Singapore keep facing higher housing prices?</strong></p>
+<p>A systems-thinking study of Singapore's housing market from 2003 to 2033: behaviour-over-time graphs, a causal loop diagram with eight feedback loops, a stock-and-flow simulation model in Stella Architect, and policy tests on grants, interest rates and construction. For NUS IE2141 <em>Systems Thinking and Dynamics</em>.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/housing-system-dynamics/HEAD/docs/images/botg-housing-prices.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/housing-system-dynamics/HEAD/docs/images/botg-housing-prices.png" alt="Behaviour over time for housing prices: reference mode and historical data" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/IE2141/systems-thinking-and-dynamics" rel="nofollow">IE2141</a> <em>Systems Thinking and Dynamics</em>, AY2023/24 Semester 1, team of 5</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>Key variables and behaviour-over-time graphs, and the causal loop diagram with its feedback loops</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Modelled Singapore's housing market from 2003 to 2033 in a team of 5 with system dynamics: behaviour-over-time graphs, a causal loop diagram with eight feedback loops and a stock-and-flow simulation in Stella Architect (5 stocks, 7 flows, 19 converters).</li>
+<li>Built the causal loop diagram: four balancing and four reinforcing loops across housing and socio-economic subsystems, tying the growth in population and demand to goal-seeking supply and prices.</li>
+</ul>
+<p><strong>Skills covered</strong> Systems thinking · System dynamics modelling · Policy analysis</p>
+</div></article>
+<article id="p-unica-h" class="readme"><h2>unica$h</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/tp">github.com/sp4ce-cowboy/tp</a></p><div class="body"><p><strong>Personal finance tracking for university students, from the keyboard.</strong></p>
+<p>A desktop app where students log income and spending, set budgets and see where their money goes, through a command line with a JavaFX interface. Built by a team of five for NUS CS2103, on a brownfield Java codebase grown to about 20,000 lines.</p>
+<p><strong><a href="https://ay2324s1-cs2103-t16-3.github.io/tp/" rel="nofollow">Product site</a></strong> · <a href="https://ay2324s1-cs2103-t16-3.github.io/tp/UserGuide.html" rel="nofollow">User Guide</a> · <a href="https://ay2324s1-cs2103-t16-3.github.io/tp/DeveloperGuide.html" rel="nofollow">Developer Guide</a> · <a href="https://ay2324s1-cs2103-t16-3.github.io/tp/team/sp4ce-cowboy.html" rel="nofollow">My Project Portfolio Page</a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/tp/HEAD/docs/images/Ui.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/tp/HEAD/docs/images/Ui.png" alt="UniCa$h: transactions with colour-coded categories, the command results, and the rolling balance" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/CS2103/software-engineering" rel="nofollow">CS2103</a> <em>Software Engineering</em>, AY2023/24 Semester 1, Sep – Nov 2023; a team project grown from the course's AddressBook-Level3 codebase</td>
+</tr>
+<tr>
+<td><strong>My role</strong></td>
+<td>The UI overhaul and its visual system, the transaction commands (delete, clear, reset, get, find and help), command history, the rolling balance, UI test tooling, and the team's GitHub set-up and releases</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>Grade A</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built core features of UniCa$h, a JavaFX personal-finance app for students, in a team of five on a 20,000-line brownfield Java codebase: delete, clear, reset, get and find commands, command history and a rolling balance; course grade A.</li>
+<li>Overhauled the desktop UI: a resizable split layout, a centralised <code>StyleSheet</code> for every colour, and hash-derived category colours that stay consistent for any number of categories without hard-coding.</li>
+</ul>
+<p><strong>Skills covered</strong> Desktop UI · Design systems · Command pattern &amp; parsing · GUI testing · Team workflow · Technical writing</p>
+</div></article>
+<article id="p-computer-organisation" class="readme"><h2>computer organisation</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/computer-organisation">github.com/sp4ce-cowboy/computer-organisation</a></p><div class="body"><p><strong>A single-cycle MIPS processor written in C, and digital circuits in Logisim.</strong></p>
+<p>Coursework for NUS CS2100 <em>Computer Organisation</em>: the processor's instruction decoder, control unit, ALU and execute stage in C; a full adder, a 4-bit adder and a flip-flop circuit in Logisim; MIPS assembly programs.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/computer-organisation/HEAD/images/full-adder-light.svg"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/computer-organisation/HEAD/images/full-adder-light.svg" alt="Full adder circuit in Logisim" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/CS2100/computer-organisation" rel="nofollow">CS2100</a> <em>Computer Organisation</em>, AY2023/24 Semester 1</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>C, Logisim, MIPS assembly (QtSpim), GDB, TI-BASIC</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skills covered</strong> Processor datapath and control · Bit manipulation in C · Digital logic · MIPS assembly</p>
+</div></article>
+<article id="p-solidworks-cad" class="readme"><h2>solidworks cad</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/solidworks-cad">github.com/sp4ce-cowboy/solidworks-cad</a></p><div class="body"><p><strong>3D parts, fully constrained assemblies and engineering drawings in SolidWorks.</strong></p>
+<p>Coursework for NUS ME2102 <em>Engineering Innovation and Modelling</em>: a seven-part roller bracket with a sectioned assembly drawing, a base-and-cover assembly, and self-study models.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/solidworks-cad/HEAD/images/t3-assembly.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/solidworks-cad/HEAD/images/t3-assembly.png" alt="Roller bracket assembly" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/ME2102/engineering-innovation-and-modelling" rel="nofollow">ME2102</a> <em>Engineering Innovation and Modelling</em>, AY2023/24 Semester 1: CAD tutorials, each a graded submission</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>SolidWorks: part modelling, assemblies with mates, drawings</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skills covered</strong> 3D solid modelling · Assemblies · Engineering drawings · Reading technical drawings</p>
+</div></article>
+<article id="p-chatterbox" class="readme"><h2>chatterbox</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/ip">github.com/sp4ce-cowboy/ip</a></p><div class="body"><p><strong>A keyboard-first task manager with a chat-style JavaFX window.</strong></p>
+<p>To-dos, deadlines and events, typed as commands and saved to disk, with search, marking and a guarded delete-all. My CS2103 individual project: one Java codebase grown increment by increment, from a console echo bot to a released, tested GUI app.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/ip/HEAD/docs/Ui.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/ip/HEAD/docs/Ui.png" alt="ChatterBox" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/CS2103/software-engineering" rel="nofollow">CS2103</a> <em>Software Engineering</em>, AY2023/24 Semester 1, the individual project (iP), forked from the course's <a href="https://github.com/nus-cs2103-AY2324S1/ip">Duke template</a>. Before the team project, <a href="https://github.com/sp4ce-cowboy/tp">UniCa$h</a>
+</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Java 11, JavaFX, Gradle (Shadow jar, Checkstyle), JUnit 5, a shell text-UI regression test</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built ChatterBox, a desktop task manager in Java 11 and JavaFX (1.5k lines), with CLI-style input, chat-style output, and to-dos, dates-aware deadlines and events saved to a local file on every change.</li>
+<li>Designed the command layer as a parser that dispatches to per-command handlers over an abstract <code>Task</code> hierarchy, with assertions and a custom exception type for clear user errors.</li>
+</ul>
+<p><strong>Skills covered</strong> Java and OOP · Desktop GUI · File persistence · Testing · Build and release · Incremental delivery with Git</p>
+</div></article>
+<article id="p-discrete-event-simulator" class="readme"><h2>discrete event simulator</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/discrete-event-simulator">github.com/sp4ce-cowboy/discrete-event-simulator</a></p><div class="body"><p><strong>A shop simulation in purely immutable Java: customers, servers who take breaks, self-checkouts and queues.</strong></p>
+<p>Every event produces the next one through an immutable priority queue, with no setters and no side effects outside <code>main</code>. For NUS CS2030 <em>Programming Methodology II</em>. Written entirely in Vim, with full Javadocs.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/discrete-event-simulator/HEAD/docs/images/javadoc-simulator.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/discrete-event-simulator/HEAD/docs/images/javadoc-simulator.png" alt="The Javadoc page for Simulator" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/CS2030/programming-methodology-ii" rel="nofollow">CS2030</a> <em>Programming Methodology II</em>, AY2022/23 Semester 2, the course's final project (individual)</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Java 17, Javadoc; written in Vim</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Documented every class and method with Javadoc, explaining the design and each method's contract, and published the API reference on GitHub Pages in JDK style.</li>
+<li>Built a discrete event simulator of a shop in Java 17 (1.7k lines): customers arrive, are served by human servers or self-checkouts, wait in bounded queues or leave, and servers rest at random.</li>
+</ul>
+<p><strong>Skills covered</strong> Technical documentation · Object-oriented design · Immutable, effect-free programming · Generics and functional interfaces · Simulation</p>
+</div></article>
+<article id="p-dashboard" class="readme"><h2>dashboard</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/dashBoard">github.com/sp4ce-cowboy/dashBoard</a></p><div class="body"><p><strong>Your whole life as a scoreboard: weighted "directives" in a CSV, and one number for how intact things are.</strong></p>
+<p>A terminal app in Python and pandas that tracks life domains, sub-areas and directives, scores them, and reports four indices (overall, daily, entropy and critical), with a timestamped journal and a day's task pad. Written in Dec 2022.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/sp4ce-cowboy/dashBoard/assets/19762596/86197e41-1af6-4707-926a-117ed7567fa4"><img src="https://github.com/sp4ce-cowboy/dashBoard/assets/19762596/86197e41-1af6-4707-926a-117ed7567fa4" alt="dashBoard" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>A personal project from the Dec 2022 winter break, after NUS CS1010E. The idea grew into my <a href="https://github.com/sp4ce-cowboy/dashBoard/blob/HEAD/ORBITAL_PROPOSAL.pdf">Orbital 2023 proposal</a>, <em>P.O.S (Personal Organization System)</em>
+</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Python 3, pandas, CSV and plain-text files</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built a terminal life-organisation app in Python and pandas (450 lines) that stores weighted "directives" in a CSV and computes four fulfilment indices: overall, daily, entropic and critical.</li>
+<li>Kept all data in plain CSV and text files beside the program (directives, a timestamped journal, a daily task pad), so it stays readable and survives the app being deleted.</li>
+</ul>
+<p><strong>Skills covered</strong> Python · Data handling with pandas · Metric design · Product thinking</p>
+</div></article>
+<article id="p-autonomous-robot" class="readme"><h2>autonomous robot</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/autonomous-robot">github.com/sp4ce-cowboy/autonomous-robot</a></p><div class="body"><p><strong>A four-wheeled robot that crosses an obstacle course on its own and lobs a ping-pong ball over a wall.</strong></p>
+<p>Arduino Uno, four geared DC motors on laser-cut acrylic wheels, an ultrasonic sensor and a servo-driven arm, iterated through ten prototypes. For NUS EG1311 <em>Design and Make</em>, in a team of six.</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/autonomous-robot/HEAD/docs/images/circuit.png"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/autonomous-robot/HEAD/docs/images/circuit.png" alt="Tinkercad circuit: Arduino Uno, breadboard, ultrasonic sensor, servo, four DC motors, 9 V battery" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>NUS <a href="https://nusmods.com/courses/EG1311/design-and-make" rel="nofollow">EG1311</a> <em>Design and Make</em>, AY2022/23 Semester 1 (Aug – Nov 2022)</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Arduino Uno in C++, an ultrasonic sensor, four geared DC motors, a servo; laser-cut acrylic, cardboard; Fusion 360 and Tinkercad</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built an autonomous four-wheeled robot in a team of six on an Arduino Uno that crosses an obstacle course, stops short of a wall with an ultrasonic sensor, and swings a servo arm to deliver a ball over it.</li>
+<li>Iterated through ten prototypes in four stages, solving traction on a slope with laser-cut, sanded and glue-rimmed acrylic wheels, and replacing a failed spring catapult with a 135° servo arm.</li>
+</ul>
+<p><strong>Skills covered</strong> Embedded control · Mechanical design and prototyping · CAD and fabrication · Circuit design · Teamwork</p>
+</div></article>
+<article id="p-medibit" class="readme"><h2>medibit</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/medibit">github.com/sp4ce-cowboy/medibit</a></p><div class="body"><p><strong>An automatic pill dispenser that helps elderly people take the right medicine on time.</strong></p>
+<p>A micro:bit drives a DC motor that pulls a slider under the pill compartments, with an LED and a buzzer as the reminder. Built for the InnoBit Challenge 2019 by a team from the Victoria Robotics and Makers Club (VRMC), Victoria Junior College, and placed in the top 10.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/sp4ce-cowboy/medibit/assets/19762596/2940a6c9-18a3-437f-9beb-5923aedb1578"><img src="https://github.com/sp4ce-cowboy/medibit/assets/19762596/2940a6c9-18a3-437f-9beb-5923aedb1578" alt="Medibit" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>
+<a href="https://tickikids.com/sg/curious-squirrels/innobit-challenge-2019" rel="nofollow">InnoBit Challenge 2019</a>, a micro:bit hackathon for tech solutions to social issues (<a href="https://www.facebook.com/socialcollider.co/posts/the-innobit-challenge-2019-by-the-good-people-at-leng-kee-cc-youth-club-took-pla/2305099979737200/" rel="nofollow">recap</a>), as a team from the <a href="https://vrmc.github.io" rel="nofollow">Victoria Robotics and Makers Club (VRMC)</a>, Victoria Junior College</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>BBC micro:bit, a DC motor, an LED and a buzzer; a Styrofoam prototype</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built a prototype automatic medication dispenser for elderly users with a team, in which a micro:bit drives a DC motor to slide pills out of their compartments, with an LED and buzzer as reminders.</li>
+<li>Placed in the top 10 teams at the InnoBit Challenge 2019.</li>
+</ul>
+<p><strong>Skills covered</strong> Embedded prototyping · Mechanism design · Design for a user group</p>
+</div></article>
+<article id="p-aqualarm" class="readme"><h2>aqualarm</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/AquAlarm">github.com/sp4ce-cowboy/AquAlarm</a></p><div class="body"><p><strong>An alarm clock that sprays water in your face if you don't wake up.</strong></p>
+<p>An Arduino alarm with an RGB LCD, a buzzer and a pressurised water canister behind a solenoid valve, built in 24 hours at NUS Hack&amp;Roll 2019 by a team from the Victoria Robotics and Makers Club (VRMC), representing Victoria Junior College.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/sp4ce-cowboy/AquAlarm/assets/19762596/3eb52954-7223-4ceb-b778-1b65cb06af59"><img src="https://github.com/sp4ce-cowboy/AquAlarm/assets/19762596/3eb52954-7223-4ceb-b778-1b65cb06af59" alt="" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>
+<a href="https://hacknroll.nushackers.org/" rel="nofollow">Hack&amp;Roll 2019</a>, NUS Hackers' 24-hour hackathon (Jan 2019), as a team from the <a href="https://vrmc.github.io/index.html" rel="nofollow">Victoria Robotics and Makers Club (VRMC)</a>, representing Victoria Junior College</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Arduino Nano in C++, Grove RGB LCD over I²C, the Arduino Time library, a relay, a solenoid valve, LiPo batteries, a PVC pressure canister</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built an alarm clock in a 24-hour hackathon (Hack&amp;Roll 2019) that escalates from a buzzer to a flashing display to a spray of water, with an Arduino Nano, a relay-driven solenoid valve and a pressurised PVC canister.</li>
+<li>Wrote the firmware as a non-blocking loop with <code>millis()</code> timers, so the button stays responsive while the clock, display, buzzer and valve run on separate intervals.</li>
+</ul>
+<p><strong>Skills covered</strong> Embedded programming · I²C peripherals · Electromechanics · Pneumatics · Rapid prototyping</p>
+</div></article>
+<article id="p-oceanx" class="readme"><h2>oceanx</h2><p class="links"><a href="https://github.com/sp4ce-cowboy/OceanX">github.com/sp4ce-cowboy/OceanX</a></p><div class="body"><p><strong>An underwater robot that checks a pond's water for the conditions behind algal blooms.</strong></p>
+<p>A low-cost remotely operated vehicle (ROV): six brushless thrusters, a sealed PVC hull, an Arduino Mega (ATmega2560) in embedded C++, and temperature and pH sensors with a data logger, tested in Victoria School's koi pond.</p>
+<p><strong><a href="https://www.facebook.com/victoriaschoolsingapore/posts/congratulations-to-suresh-rubesh-4i-ivan-feng-4j-syed-wazir-4k-and-wayne-yeo-4kt/879824925455004/" rel="nofollow">Bronze Award, Upper Secondary category, East Zone A*STAR Science Fair 2016</a></strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/sp4ce-cowboy/OceanX/HEAD/docs/images/poster.jpg"><img src="https://raw.githubusercontent.com/sp4ce-cowboy/OceanX/HEAD/docs/images/poster.jpg" alt="Poster" style="max-width: 100%;"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>East Zone A*STAR Science Fair 2016, and Victoria School's Social Innovation Project (Integrated Programme), 2016</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Arduino Mega (ATmega2560) in embedded C++, BLDC motors, temperature and pH sensors, a data logger, LiPo batteries, PVC and acrylic</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Built a low-cost underwater ROV in a team of four, with six brushless thrusters, a sealed PVC hull and an Arduino Mega (ATmega2560) in embedded C++, to monitor water bodies for the conditions behind algal blooms.</li>
+<li>Sized the hull from a buoyancy calculation and placed the thrusters around the centre of mass (two forward, four vertical) for straight travel and even descent.</li>
+</ul>
+<p><strong>Skills covered</strong> Embedded systems · Mechanical design · Electronics · Field testing</p>
+</div></article>
+</div>
+</div>
+
+<script>
+  const layout = document.querySelector(".layout");
+  const narrow = () => window.matchMedia("(max-width: 860px)").matches;
+  function show(slug, clicked) {
+    const article = document.getElementById("p-" + slug);
+    if (!article) return;
+    document.querySelectorAll(".readme.shown").forEach(a => a.classList.remove("shown"));
+    document.querySelectorAll(".card.selected").forEach(c => c.classList.remove("selected"));
+    article.classList.add("shown");
+    document.querySelectorAll('.card[data-slug="' + slug + '"]').forEach(c => c.classList.add("selected"));
+    // The reading pane is part of the page, so it scrolls with it. Start the README where the reader is
+    // looking: level with the top of the window (or the top of the page when it opens from a link).
+    const top = layout.getBoundingClientRect().top + window.scrollY;
+    article.style.marginTop = (clicked && !narrow() ? Math.max(0, window.scrollY + 24 - top) : 0) + "px";
+    // Show the entry's own address, rubesh.dev/projects/<slug>/, so it can be copied and shared.
+    history.replaceState(null, "", "/projects/" + slug + "/");
+    if (clicked && narrow()) article.scrollIntoView();
+  }
+  document.querySelectorAll("[data-slug]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    show(a.dataset.slug, true);
+  }));
+  const first = document.body.dataset.open || location.hash.slice(1);
+  if (first) show(first, false);
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+</script>
+</body>
+</html>
